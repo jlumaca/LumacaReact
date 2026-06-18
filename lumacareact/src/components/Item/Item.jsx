@@ -1,23 +1,28 @@
-function Item({ nombre, precio, imagen,descripcion }) {
+import { Link } from 'react-router-dom';
+
+function Item({ producto }) {
   return (
     <div className="card shadow h-100">
       <img
-        src={imagen}
+        src={producto.imagen}
         className="card-img-top"
-        alt={nombre}
+        alt={producto.nombre}
         style={{ height: '200px', objectFit: 'cover' }}
       />
 
       <div className="card-body text-center">
-        <h5>{nombre}</h5>
-        <p>{descripcion}</p>
-        <p className="text-success fw-bold">${precio}</p>
-        <button className="btn btn-dark">
+        <h5>{producto.nombre}</h5>
+        <p>{producto.descripcion}</p>
+        <p className="text-success fw-bold">
+          ${producto.precio}
+        </p>
+
+        <Link className="btn btn-dark" to={`/producto/${producto.id}`}>
           Ver producto
-        </button>
+        </Link>
       </div>
     </div>
-  )
+  );
 }
 
-export default Item
+export default Item;

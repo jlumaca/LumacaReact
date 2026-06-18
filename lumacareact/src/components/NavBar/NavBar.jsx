@@ -1,6 +1,6 @@
 import CartWidget from '../CartWidget/CartWidget'
 import logo from '../../assets/logo.png'
-
+import { Link } from 'react-router-dom';
 function NavBar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4">
@@ -21,30 +21,36 @@ function NavBar() {
 
         {}
         <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav mx-auto">
+          <ul className="navbar-nav">
 
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                Inicio
-              </a>
+              <Link className="nav-link" to="/">
+                Todos
+              </Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                Productos
-              </a>
+              <Link className="nav-link" to="/categoria/notebooks">
+                Notebooks
+              </Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                Ofertas
-              </a>
+              <Link className="nav-link" to="/categoria/audio">
+                Audio
+              </Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                Contacto
-              </a>
+              <Link className="nav-link" to="/categoria/perifericos">
+                Periféricos
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <Link className="nav-link" to="/categoria/impresoras">
+                Impresoras
+              </Link>
             </li>
 
           </ul>

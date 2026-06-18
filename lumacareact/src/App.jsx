@@ -1,14 +1,44 @@
-import NavBar from './components/NavBar/NavBar'
-import ItemListContainer from './components/ItemListContainer/ItemListContainer'
-import Footer from './components/Footer/Footer'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+import NavBar from './components/NavBar/NavBar';
+
+import ItemListContainer from './containers/ItemListContainer/ItemListContainer';
+import ItemDetailContainer from './containers/ItemDetailContainer/ItemDetailContainer';
+
+import NotFound from './components/NotFound/NotFound';
+
 function App() {
   return (
-    <>
+    <BrowserRouter>
+
       <NavBar />
-      <ItemListContainer greeting="¡Bienvenido a Mi Tienda!" />
-      <Footer />
-    </>
-  )
+
+      <Routes>
+
+        <Route
+          path="/"
+          element={<ItemListContainer />}
+        />
+
+        <Route
+          path="/categoria/:categoriaId"
+          element={<ItemListContainer />}
+        />
+
+        <Route
+          path="/producto/:productoId"
+          element={<ItemDetailContainer />}
+        />
+
+        <Route
+          path="*"
+          element={<NotFound />}
+        />
+
+      </Routes>
+
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
