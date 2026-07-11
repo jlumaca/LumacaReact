@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-function ItemCount() {
+function ItemCount({ stock, initial = 1, onAdd }) {
 
-  const [cantidad, setCantidad] = useState(1);
+  const [cantidad, setCantidad] = useState(initial);
 
   return (
     <div>
@@ -20,11 +20,16 @@ function ItemCount() {
 
       <button
         onClick={() => setCantidad(cantidad + 1)}
+        disabled={cantidad === stock}
       >
         +
       </button>
 
-      <button className="btn btn-success ms-3">
+
+      <button
+        className="btn btn-success ms-3"
+        onClick={() => onAdd(cantidad)}
+      >
         Agregar al carrito
       </button>
 
